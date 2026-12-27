@@ -1,0 +1,247 @@
+# User stories et exigences — App minimale
+
+| Version | Date | Auteur | Statut |
+| --- | --- | --- | --- |
+| 2.0 | 21 décembre 2026 | PO (Claude) | Corrigée après la revue de la v1.0 par la QA (Amine) |
+
+Référence : expression de besoin V1.3. Les identifiants de la v1.0 sont conservés ; ceux des exigences supprimées ne sont pas réutilisés.
+
+## Périmètre
+
+Ce document couvre l'app minimale : RG-01 à RG-31, RG-38 et ENF-01 à ENF-07. Les favoris (RG-32 à RG-34) et les suggestions (RG-35 à RG-37) sont reportés. Les critères d'acceptation en Gherkin sont rédigés par la QA à partir de cette version.
+
+## Conventions
+
+- **US-xx** : user story. **EX-xx** : exigence, vérifiable par oui ou non.
+- **Source** : règle de la spec (RG, ENF) ou hypothèse du PO (H).
+- **Priorité** : Haute pour les droits d'accès, les calculs et la perte de données ; Moyenne ou Basse pour le reste, selon le risque.
+
+## Compte
+
+### US-01 — Créer un compte
+
+En tant que visiteur, je veux créer un compte, afin d'enregistrer mon suivi d'animes.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-01 | Un visiteur peut créer un compte avec un nom d'utilisateur et un mot de passe. | RG-01 | Haute |
+| EX-02 | Un nom d'utilisateur déjà pris est refusé. | RG-01 | Haute |
+| EX-03 | Le nom d'utilisateur fait de 3 à 20 caractères. | RG-01 | Moyenne |
+| EX-04 | Le nom d'utilisateur ne contient que des lettres, des chiffres et le tiret bas. | RG-01 | Moyenne |
+| EX-05 | Le mot de passe fait au moins 8 caractères. | RG-02 | Haute |
+| EX-06 | Le mot de passe contient au moins une lettre et un chiffre. | RG-02 | Haute |
+
+### US-02 — Se connecter
+
+En tant que visiteur ayant un compte, je veux me connecter, afin de retrouver mes données.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-71 | Un utilisateur qui saisit son nom d'utilisateur et son mot de passe corrects est connecté. | RG-38 | Haute |
+| EX-07 | En cas d'échec de connexion, le message « Identifiant ou mot de passe incorrect » s'affiche, sans préciser lequel des deux est faux. | RG-03 | Haute |
+| EX-09 | Un visiteur non connecté qui ouvre une page autre que l'accueil, l'inscription ou la connexion est redirigé vers la connexion. | RG-04 | Haute |
+
+### US-03 — Se déconnecter
+
+En tant qu'utilisateur connecté, je veux me déconnecter, afin que personne n'utilise mon compte sur cet appareil.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-10 | L'utilisateur connecté peut se déconnecter à tout moment. | RG-06 | Moyenne |
+
+### US-04 — Protéger mes données
+
+En tant qu'utilisateur, je veux être le seul à accéder à mes données, afin de garder mon suivi privé.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-11 | Un utilisateur ne peut pas consulter les données d'un autre utilisateur. | RG-05 | Haute |
+| EX-12 | Un utilisateur ne peut pas modifier les données d'un autre utilisateur. | RG-05 | Haute |
+
+## Recherche
+
+### US-05 — Rechercher par nom
+
+En tant qu'utilisateur, je veux rechercher un anime par son nom, afin de le retrouver rapidement.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-13 | La recherche par nom porte sur les titres romaji, anglais et natif. | RG-07, RG-08 | Moyenne |
+| EX-14 | La recherche par nom nécessite au moins 2 caractères. | RG-08 | Moyenne |
+| EX-72 | Un titre correspond à la recherche s'il contient le texte saisi, sans distinction entre majuscules et minuscules. | RG-08 | Moyenne |
+
+### US-06 — Rechercher par genre et par année
+
+En tant qu'utilisateur, je veux rechercher par genre et filtrer par année, afin de découvrir des animes qui me correspondent.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-15 | L'utilisateur peut rechercher par genre. | RG-07 | Moyenne |
+| EX-16 | La recherche par genre propose la liste fixe des genres AniList. | H7 | Basse |
+| EX-17 | Un filtre année optionnel s'applique à la recherche par nom comme à la recherche par genre. | RG-07 | Moyenne |
+| EX-18 | Le filtre année retient une série si l'une de ses saisons a démarré cette année-là. | H6 | Moyenne |
+| EX-19 | Les fiches AniList marquées « adulte » n'apparaissent pas dans le catalogue. | H2 | Moyenne |
+
+### US-07 — Lire les résultats
+
+En tant qu'utilisateur, je veux des résultats clairs et sans doublon, afin de choisir la bonne fiche.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-20 | Les résultats affichent une seule entrée par série. | RG-09 | Moyenne |
+| EX-21 | Chaque film a sa propre entrée dans les résultats. | RG-09 | Moyenne |
+| EX-22 | Chaque résultat affiche le titre, l'image, le type (série ou film) et l'année de début. | RG-10 | Moyenne |
+| EX-23 | Les résultats sont paginés par 20. | RG-11 | Basse |
+| EX-24 | Sans résultat, le message « Aucun résultat » s'affiche. | RG-11 | Basse |
+
+## Fiches
+
+### US-08 — Consulter une fiche série
+
+En tant qu'utilisateur, je veux voir toutes les saisons d'une série sur une seule fiche, afin de la suivre comme un tout.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-25 | Une série regroupe les saisons reliées entre elles par une relation suite ou préquelle, ainsi que leurs OAV et spéciaux. | RG-12 | Haute |
+| EX-26 | Un OAV ou un spécial est rattaché à une série s'il a une relation AniList, de n'importe quel type, avec l'une de ses saisons. | H1 | Moyenne |
+| EX-77 | Un OAV ou un spécial qui n'est relié à aucune saison forme sa propre série, et ses épisodes comptent comme ceux d'une saison. | H11 | Moyenne |
+| EX-27 | Une fiche reliée par une relation spin-off forme sa propre série. | RG-13 | Moyenne |
+| EX-28 | La fiche série affiche un lien vers chaque spin-off relié. | RG-13 | Basse |
+| EX-29 | La fiche série affiche le titre, l'image, le synopsis, les genres et le statut de l'utilisateur. | RG-14 | Moyenne |
+| EX-30 | La fiche série affiche les saisons, puis les OAV et spéciaux, par ordre de diffusion. | RG-14 | Moyenne |
+| EX-73 | Les épisodes de chaque saison, OAV ou spécial s'affichent sur la fiche série. | RG-14 | Haute |
+| EX-31 | Les films reliés à la série ne font pas partie de la série. | RG-15 | Moyenne |
+| EX-32 | La fiche série affiche un lien vers chaque film relié. | RG-15 | Basse |
+
+### US-09 — Consulter une fiche film
+
+En tant qu'utilisateur, je veux consulter la fiche d'un film, afin de décider si je veux le voir.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-33 | La fiche film affiche le titre, l'image, le synopsis, les genres, la durée et le statut de l'utilisateur. | RG-16 | Moyenne |
+| EX-34 | La fiche film affiche un lien vers chaque série reliée, s'il y en a. | RG-16 | Basse |
+
+## Suivi des épisodes
+
+### US-10 — Cocher mes épisodes
+
+En tant qu'utilisateur, je veux cocher les épisodes que j'ai vus, afin de savoir où j'en suis.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-36 | Les épisodes de chaque saison, OAV ou spécial sont numérotés de 1 à N. | RG-17 | Moyenne |
+| EX-37 | L'utilisateur peut cocher les épisodes dans n'importe quel ordre. | RG-18 | Haute |
+| EX-38 | L'utilisateur peut décocher les épisodes dans n'importe quel ordre. | RG-18 | Haute |
+
+### US-12 — Suivre une saison en diffusion
+
+En tant qu'utilisateur, je veux distinguer les épisodes sortis des épisodes à venir, afin de ne cocher que ce que j'ai pu voir.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-40 | Pour une saison en diffusion, les épisodes sortis sont cochables. | RG-19 | Haute |
+| EX-41 | Pour une saison en diffusion, les épisodes non sortis sont affichés mais désactivés. | RG-19 | Moyenne |
+| EX-42 | Une saison dont AniList ne donne pas le nombre d'épisodes n'a aucun épisode cochable. | H5 | Moyenne |
+
+## Statuts
+
+### US-13 — Suivre le statut d'une série
+
+En tant qu'utilisateur, je veux que le statut d'une série suive ma progression, afin de ne pas le mettre à jour à la main.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-43 | Une série dans ma liste a l'un des statuts suivants : wishlist, en cours, terminé, arrêté. | RG-20 | Haute |
+| EX-44 | Une série sans statut n'est pas dans ma liste. | RG-20 | Moyenne |
+| EX-45 | Quand l'utilisateur coche un épisode d'une série sans statut, en wishlist ou arrêtée, la série passe en cours. | RG-21 | Haute |
+| EX-46 | Quand tous les épisodes des saisons de la série sont cochés et qu'aucune de ses saisons n'est en diffusion, la série passe à terminé. | RG-22 | Haute |
+| EX-47 | Les épisodes des OAV et spéciaux ne comptent pas pour passer une série à terminé. | RG-22 | Haute |
+| EX-74 | Quand l'utilisateur décoche un épisode d'une saison d'une série terminée, la série repasse en cours. | RG-23 | Haute |
+| EX-48 | L'utilisateur peut passer manuellement une série en cours à arrêté. | RG-24 | Moyenne |
+
+### US-14 — Retirer une série
+
+En tant qu'utilisateur, je veux retirer une série de ma liste, afin de ne garder que ce qui m'intéresse.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-49 | Le retrait d'une série de ma liste demande une confirmation. | RG-25 | Haute |
+| EX-50 | Après confirmation du retrait, le statut de la série est supprimé. | RG-25 | Haute |
+| EX-75 | Après confirmation du retrait, les épisodes cochés de la série sont supprimés. | RG-25 | Haute |
+
+### US-15 — Suivre le statut d'un film
+
+En tant qu'utilisateur, je veux indiquer si j'ai vu un film ou si je veux le voir, afin de m'en souvenir.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-51 | Un film est en wishlist, vu ou hors liste. | RG-26 | Haute |
+| EX-52 | L'utilisateur change manuellement le statut d'un film. | RG-26 | Moyenne |
+
+## Ma liste
+
+### US-16 — Consulter ma liste
+
+En tant qu'utilisateur, je veux voir ma liste et ma progression, afin de reprendre là où je me suis arrêté.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-53 | Ma liste affiche les séries et les films ayant un statut. | RG-27 | Haute |
+| EX-54 | Ma liste est filtrable par statut : wishlist, en cours, terminé ou arrêté pour une série ; wishlist ou vu pour un film. | RG-27 | Moyenne |
+| EX-55 | Pour chaque série, ma liste affiche la progression sous la forme « x / y épisodes vus ». | RG-28 | Haute |
+| EX-76 | La progression ne compte que les épisodes des saisons, pas ceux des OAV et spéciaux. | RG-28 | Haute |
+| EX-56 | Ma liste est triée par date de dernière modification, de la plus récente à la plus ancienne. | RG-29 | Basse |
+| EX-57 | Ma liste n'a pas de taille maximale. | H10 | Basse |
+
+### US-17 — Gérer ma wishlist
+
+En tant qu'utilisateur, je veux mettre de côté des animes à voir, afin de ne pas les oublier.
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-58 | L'utilisateur peut ajouter en wishlist une série sans statut, depuis sa fiche ou depuis les résultats de recherche. | RG-30 | Moyenne |
+| EX-59 | L'utilisateur peut ajouter en wishlist un film hors liste, depuis sa fiche ou depuis les résultats de recherche. | RG-30 | Moyenne |
+| EX-60 | La wishlist est la vue de ma liste filtrée sur le statut wishlist. | RG-31 | Basse |
+
+## Exigences non fonctionnelles
+
+| ID | Exigence | Source | Priorité |
+| --- | --- | --- | --- |
+| EX-61 | L'application s'utilise dans un navigateur, sur téléphone et sur ordinateur, sans application à installer. | ENF-01 | Moyenne |
+| EX-62 | Toutes les pages sont utilisables sans défilement horizontal pour une largeur d'écran de 360 à 1920 pixels. | ENF-02 | Moyenne |
+| EX-63 | L'application fonctionne sur les dernières versions de Chrome, Firefox et Edge sur ordinateur, de Chrome sur Android et de Safari sur iOS. | ENF-03 | Moyenne |
+| EX-64 | L'application peut être ajoutée à l'écran d'accueil d'un téléphone (PWA). | ENF-04 | Basse |
+| EX-65 | Si AniList ne répond pas ou refuse une requête, l'application affiche les données en cache si elles existent. | ENF-05 | Moyenne |
+| EX-66 | Si AniList ne répond pas ou refuse une requête et qu'aucune donnée n'est en cache, le message « Catalogue momentanément indisponible, réessayez dans une minute » s'affiche. | ENF-05 | Moyenne |
+| EX-67 | Les données de l'utilisateur restent consultables quand AniList est indisponible. | ENF-05 | Haute |
+| EX-68 | Les données AniList sont mises en cache dans la base de l'application et rafraîchies quand elles ont plus de 24 heures. | H3 | Moyenne |
+| EX-69 | Les mots de passe sont stockés hachés, jamais en clair. | ENF-06 | Haute |
+| EX-70 | L'application n'est accessible qu'en HTTPS. | ENF-07 | Haute |
+
+## Couverture des règles
+
+| Règles | User story | Exigences |
+| --- | --- | --- |
+| RG-01, RG-02 | US-01 | EX-01 à EX-06 |
+| RG-03, RG-04, RG-38 | US-02 | EX-07, EX-09, EX-71 |
+| RG-05 | US-04 | EX-11, EX-12 |
+| RG-06 | US-03 | EX-10 |
+| RG-07, RG-08 | US-05, US-06 | EX-13 à EX-19, EX-72 |
+| RG-09 à RG-11 | US-07 | EX-20 à EX-24 |
+| RG-12 à RG-15 | US-08 | EX-25 à EX-32, EX-73, EX-77 |
+| RG-16 | US-09 | EX-33, EX-34 |
+| RG-17, RG-18 | US-10 | EX-36 à EX-38 |
+| RG-19 | US-12 | EX-40 à EX-42 |
+| RG-20 à RG-24 | US-13 | EX-43 à EX-48, EX-74 |
+| RG-25 | US-14 | EX-49, EX-50, EX-75 |
+| RG-26 | US-15 | EX-51, EX-52 |
+| RG-27 à RG-29 | US-16 | EX-53 à EX-57, EX-76 |
+| RG-30, RG-31 | US-17 | EX-58 à EX-60 |
+| ENF-01 à ENF-07 | — | EX-61 à EX-70 |
+
+## Changements depuis la v1.0
+
+- **Corrigées :** EX-03, EX-07, EX-11, EX-12, EX-18, EX-33, EX-34, EX-41, EX-45 à EX-48, EX-54, EX-56, EX-62.
+- **Ajoutées :** EX-71 à EX-77.
+- **Supprimées :** US-11, EX-08, EX-35, EX-39.
